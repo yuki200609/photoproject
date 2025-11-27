@@ -1,0 +1,31 @@
+{% extends 'base.html' %} <!--p.492-->
+{% block title %}Photo Detail{% endblock %}
+
+{% block contents %}
+    <br>
+    <div class=""container">
+        <div class="row">
+            <div class="col offset-3">
+                <!--件名、コメント、投稿日時、画像1は必ず持っているのでそのまま記述-->
+                <h2>{{object.title}}</h2>
+                <p>{{object.comment}}</p>
+                <br>
+                <p>{{object.posted_at}}に投稿</p>
+                <p><img src="{{object.image1.url}}"></p>
+                <!--画像2だけは持っているときと持っていないときで場合分け-->
+                {% if object.image2 %}
+                    <p><img src="{{object.image2.url}}"></p>
+                {% endif %}
+
+                <!--今この記事を見ているあなたはこの記事の投稿主ですか？-->
+                {% if request.user == object.user %}
+                <!--ならば、削除ボタンを表示して差し上げましょう-->
+                <form method="POST">
+                <a href="{% url 'photo:photo_delete' object.pk %}"
+                    class="btn btn-primary my-2">削除する</a>
+                {% endif %}
+                <!--/form-->
+            </div>
+        </div>
+    </div>
+{% endblock %}
